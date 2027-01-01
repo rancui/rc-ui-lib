@@ -44,7 +44,7 @@ const Slider: React.FC<SliderProps> = (props) => {
   const startValue = useRef<SliderValue>();
   const currentValue = useRef<SliderValue>(valueProp);
 
-  const root = useRef<HTMLDivElement>();
+  const root = useRef<HTMLDivElement>(null);
   const dragStatus = useRef<'start' | 'dragging' | ''>();
   const touch = useTouch();
 
@@ -295,7 +295,7 @@ const Slider: React.FC<SliderProps> = (props) => {
     );
   };
 
-  usePassiveHandler();
+  usePassiveHandler(root, !disabled && !readonly);
 
   return (
     <div

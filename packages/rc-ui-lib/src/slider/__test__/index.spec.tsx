@@ -9,6 +9,26 @@ describe('Slider', () => {
     jest.restoreAllMocks();
   });
 
+  it('only prevents scrolling on an interactive slider', () => {
+    const { container, getByRole, rerender, unmount } = render(<Slider value={0} />);
+    const handle = getByRole('slider');
+    const move = { cancelable: true, touches: [{ clientX: 20, clientY: 0 }] };
+    mockRect(false);
+
+    expect(fireEvent.touchMove(container, move)).toBe(true);
+    fireEvent.touchStart(handle, { touches: [{ clientX: 0, clientY: 0 }] });
+    expect(fireEvent.touchMove(handle, move)).toBe(false);
+    fireEvent.touchEnd(handle);
+
+    rerender(<Slider value={0} disabled />);
+    expect(fireEvent.touchMove(handle, move)).toBe(true);
+    rerender(<Slider value={0} readonly />);
+    expect(fireEvent.touchMove(handle, move)).toBe(true);
+    rerender(<Slider value={0} />);
+    unmount();
+    expect(fireEvent.touchMove(handle, move)).toBe(true);
+  });
+
   it('shallows correctly', () => {
     const { container } = render(<Slider />);
     expect(container).toMatchSnapshot();
