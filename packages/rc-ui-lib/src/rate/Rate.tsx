@@ -135,7 +135,7 @@ const Rate: React.FC<RateProps> = (props) => {
     }
   };
 
-  usePassiveHandler();
+  usePassiveHandler(root, !untouchable());
 
   const renderStar = (item: RateListItem, index: number) => {
     const score = index + 1;

@@ -4,6 +4,18 @@ import '@testing-library/jest-dom/extend-expect';
 import Rate from '..';
 
 describe('Rate', () => {
+  it('leaves the rest of the page scrollable when touch rating is enabled', () => {
+    const { container, getByRole, rerender } = render(<Rate />);
+    const rate = getByRole('radiogroup');
+    const move = { cancelable: true, touches: [{ clientX: 0, clientY: 20 }] };
+
+    expect(fireEvent.touchMove(container, move)).toBe(true);
+    fireEvent.touchStart(rate, { touches: [{ clientX: 0, clientY: 0 }] });
+    expect(fireEvent.touchMove(rate, move)).toBe(false);
+    rerender(<Rate touchable={false} />);
+    expect(fireEvent.touchMove(rate, move)).toBe(true);
+  });
+
   it('should emit change event when rate icon is clicked', async () => {
     const onChange = jest.fn();
     const { container } = render(<Rate onChange={onChange} defaultValue={0} />);
